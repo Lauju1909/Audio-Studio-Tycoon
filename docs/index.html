@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Audio Studio Tycoon (Windows) – Lauju1909</title>
-  <meta name="description" content="100 % barrierefreie Spieleentwickler-Simulation für blinde und sehbehinderte Spieler unter Windows (mit Audio-Feedback &amp; Screenreader-Unterstützung).">
+  <title>Audio Studio Tycoon (Windows, Linux &amp; Android) – Lauju1909</title>
+  <meta name="description" content="100 % barrierefreie Spieleentwickler-Simulation für blinde und sehbehinderte Spieler unter Windows, Linux und Android.">
   <style>
 :root {
   --bg: #0d1117;
@@ -21,6 +21,8 @@
   --green-hover: #2ea043;
   --purple-bg: #8957e5;
   --purple-hover: #a371f7;
+  --linux-bg: #b85d00;
+  --linux-hover: #d97706;
   --focus: #ffd166;
 }
 @media (prefers-color-scheme: light) {
@@ -39,6 +41,8 @@
     --green-hover: #116329;
     --purple-bg: #8250df;
     --purple-hover: #6639ba;
+    --linux-bg: #9a3412;
+    --linux-hover: #c2410c;
     --focus: #bf8700;
   }
 }
@@ -70,7 +74,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 a { color: var(--accent); }
 a:hover { color: var(--accent-hover); }
 .container {
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 1.5rem 1.25rem 3rem;
 }
@@ -109,14 +113,14 @@ h3 { font-size: 1.15rem; margin: 1.1rem 0 0.4rem; }
 .btn-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.65rem;
   margin: 1rem 0;
 }
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.7rem 1.15rem;
+  gap: 0.4rem;
+  padding: 0.65rem 1.05rem;
   border-radius: 8px;
   font-weight: 600;
   text-decoration: none;
@@ -128,6 +132,8 @@ h3 { font-size: 1.15rem; margin: 1.1rem 0 0.4rem; }
 .btn:hover { background: var(--border); color: var(--text); }
 .btn-primary { background: var(--primary-bg); border-color: var(--primary-bg); color: #fff; }
 .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+.btn-linux { background: var(--linux-bg); border-color: var(--linux-bg); color: #fff; }
+.btn-linux:hover { background: var(--linux-hover); color: #fff; }
 .btn-android { background: var(--green-bg); border-color: var(--green-bg); color: #fff; }
 .btn-android:hover { background: var(--green-hover); color: #fff; }
 .btn-web { background: var(--purple-bg); border-color: var(--purple-bg); color: #fff; }
@@ -142,7 +148,7 @@ h3 { font-size: 1.15rem; margin: 1.1rem 0 0.4rem; }
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
   gap: 1rem;
 }
 .filter-bar {
@@ -182,37 +188,35 @@ footer.site-footer {
   <header class="site-header">
     <div class="container">
       <nav class="breadcrumb" aria-label="Brotkrümelnavigation">
-        <a href="https://lauju1909.github.io/">← Alle Projekte (Übersicht)</a> / <span>Audio-Studio-Tycoon</span>
+        <a href="https://lauju1909.github.io/">← Alle Projekte (Übersicht)</a> / <span>Audio Studio Tycoon (Windows, Linux &amp; Android)</span>
       </nav>
-      <h1>Audio Studio Tycoon (Windows)</h1>
-      <p>100 % barrierefreie Spieleentwickler-Simulation für blinde und sehbehinderte Spieler unter Windows (mit Audio-Feedback &amp; Screenreader-Unterstützung).</p>
-      <div class="badges" aria-label="Plattformen und Kategorie"><span class="badge">Windows</span><span class="badge">Android-Partner</span><span class="badge">Spiele &amp; Mods</span></div>
+      <h1>Audio Studio Tycoon (Windows, Linux &amp; Android)</h1>
+      <p>100 % barrierefreie Spieleentwickler-Simulation für blinde und sehbehinderte Spieler unter Windows, Linux und Android.</p>
+      <div class="badges" aria-label="Plattformen und Kategorie"><span class="badge">Windows</span><span class="badge">Linux</span><span class="badge">Android</span><span class="badge">Spiele &amp; Mods</span></div>
     </div>
   </header>
 
   <main id="main-content" class="container">
     <section class="card" aria-labelledby="download-heading">
-      <h2 id="download-heading">Download &amp; Wichtige Links</h2>
+      <h2 id="download-heading">Downloads (immer aktuellste Version) &amp; Links</h2>
       <div id="release-status" class="status-box" aria-live="polite">
-        Aktuelle Version wird von GitHub Releases geladen… (Direktlink führt immer zur neuesten Version)
+        Aktuelle Versionen werden von GitHub Releases geladen…
       </div>
       <div class="btn-row">
-        <a id="latest-download-btn" class="btn btn-primary" href="https://github.com/Lauju1909/Audio-Studio-Tycoon/releases/latest" data-repo="Audio-Studio-Tycoon">⬇ Neueste Version herunterladen</a><a class="btn btn-android" href="https://lauju1909.github.io/Audio-Studio-Tycoon-Android/">📱 Zur Android-Version (Audio-Studio-Tycoon-Android)</a><a class="btn" href="https://github.com/Lauju1909/Audio-Studio-Tycoon-Android/releases/latest">⬇ Android APK (Neueste)</a><a class="btn" href="https://github.com/Lauju1909/Audio-Studio-Tycoon">🐙 Auf GitHub ansehen</a>
+        <a class="btn btn-primary js-rel-btn" data-repo="Audio-Studio-Tycoon" data-keywords="[&quot;Audio_Studio_Tycoon&quot;, &quot;.exe&quot;, &quot;.zip&quot;]" href="https://github.com/Lauju1909/Audio-Studio-Tycoon/releases/latest">💻 Windows-Download (Neueste)</a><a class="btn btn-linux" href="https://github.com/Lauju1909/Audio-Studio-Tycoon/archive/refs/heads/main.zip">🐧 Linux-Quellcode (.zip)</a><a class="btn btn-android js-rel-btn" data-repo="Audio-Studio-Tycoon-Android" data-keywords="[&quot;Audio_Studio_Tycoon&quot;, &quot;app-release.apk&quot;]" href="https://github.com/Lauju1909/Audio-Studio-Tycoon-Android/releases/latest">📱 Android-Download (.apk)</a><a class="btn btn-android" href="https://lauju1909.github.io/fdroid-repo/">📱 F-Droid App-Store</a><a class="btn" href="https://github.com/Lauju1909/Audio-Studio-Tycoon">🐙 GitHub</a><a class="btn" href="https://github.com/Lauju1909/Audio-Studio-Tycoon-Android">🐙 GitHub (Android)</a>
       </div>
-      <div id="extra-assets" class="btn-row" aria-label="Weitere Release-Dateien"></div>
       <p style="margin-top:0.5rem; font-size:0.95rem; color:var(--muted);">
-        Weitere Links:
-        <a href="https://github.com/Lauju1909/Audio-Studio-Tycoon/releases/latest">Alle Release-Hinweise</a> ·
-        <a href="https://github.com/Lauju1909/Audio-Studio-Tycoon/issues">Fehler melden / Feedback (GitHub Issues)</a> ·
+        <a href="https://github.com/Lauju1909/Audio-Studio-Tycoon/releases/latest">Release-Hinweise</a> ·
+        <a href="https://github.com/Lauju1909/Audio-Studio-Tycoon/issues">Fehler melden / Feedback</a> ·
         <a href="https://lauju1909.github.io/">Projekt-Übersicht</a>
       </p>
     </section>
 
     <section class="card" aria-labelledby="desc-heading">
       <h2 id="desc-heading">Was macht dieses Programm?</h2>
-      <p>100 % barrierefreie Spieleentwickler-Simulation für blinde und sehbehinderte Spieler unter Windows (mit Audio-Feedback &amp; Screenreader-Unterstützung).</p>
+      <p>100 % barrierefreie Spieleentwickler-Simulation für blinde und sehbehinderte Spieler unter Windows, Linux und Android.</p>
       <ul class="features">
-        <li>Tiefgründige Spieleentwickler-Simulation: Studio aufbauen, Spiele entwickeln, Personal einstellen, Markt erobern</li><li>Vollständig ohne Sehen spielbar durch durchdachte Audio- und Screenreader-Ausgabe</li><li>Als Einzel-EXE oder ZIP-Archiv verfügbar</li>
+        <li>Tiefgründige Spieleentwickler-Simulation: Studio aufbauen, Spiele entwickeln, Personal einstellen, Markt erobern</li><li>Vollständig ohne Sehen spielbar durch Audio-Feedback, Screenreader- & TalkBack-Ausgabe</li><li>Als Windows-EXE/ZIP, Linux-Build (aus dem Quellcode / build_linux.sh) und Android-APK verfügbar</li>
       </ul>
     </section>
 
@@ -220,11 +224,15 @@ footer.site-footer {
       <h2 id="install-heading">Installationsanleitung</h2>
       <h3>💻 Auf Windows installieren</h3>
       <ol class="steps">
-        <li>Lade die aktuelle <strong>Audio_Studio_Tycoon.exe</strong> (oder die <code>.zip</code>-Datei) über den Download-Button herunter.</li><li>Falls du die ZIP-Datei lädst: Entpacke sie per Rechtsklick → <em>„Alle extrahieren…“</em> und starte die darin enthaltene <code>.exe</code>.</li><li>Bei Windows SmartScreen: <strong>„Weitere Informationen“ → „Trotzdem ausführen“</strong> wählen.</li>
+        <li>Lade über den Windows-Button oben die aktuelle <strong>Audio_Studio_Tycoon.exe</strong> (oder die <code>.zip</code>-Datei) herunter.</li><li>Falls du die ZIP-Datei lädst: Entpacke sie und starte die darin enthaltene <code>.exe</code> (bei SmartScreen: <em>„Weitere Informationen“ → „Trotzdem ausführen“</em>).</li>
+      </ol>
+      <h3 id="linux-install">🐧 Auf Linux installieren</h3>
+      <ol class="steps">
+        <li>Im Repository ist bereits <code>build_linux.sh</code> für Linux enthalten.</li><li>Klone das Repository (<code>git clone https://github.com/Lauju1909/Audio-Studio-Tycoon.git</code>), installiere Python 3 und führe <code>./build_linux.sh</code> aus (oder starte direkt per <code>python3 main.py</code>).</li>
       </ol>
       <h3>📱 Auf Android installieren</h3>
       <ol class="steps">
-        <li>Für Android gibt es die eigene Version <strong>Audio-Studio-Tycoon-Android</strong> (als APK oder über <a href='https://lauju1909.github.io/fdroid-repo/'>F-Droid</a>).</li>
+        <li>Lade über den Android-Button oben die aktuelle <strong>Audio_Studio_Tycoon .apk</strong> herunter (oder installiere sie über das <a href='https://lauju1909.github.io/fdroid-repo/'>F-Droid-Repository</a>).</li><li>Öffne die APK-Datei, erlaube bei Bedarf unbekannte Quellen und tippe auf <strong>Installieren</strong>.</li>
       </ol>
     </section>
 
@@ -238,47 +246,40 @@ footer.site-footer {
 
   <script>
   (function() {
-    const repo = "Audio-Studio-Tycoon";
-    const preferred = ["Audio_Studio_Tycoon", ".exe", ".zip"];
+    const btns = Array.from(document.querySelectorAll(".js-rel-btn"));
     const statusEl = document.getElementById("release-status");
-    const mainBtn = document.getElementById("latest-download-btn");
-    const extraEl = document.getElementById("extra-assets");
-    if (!mainBtn) return;
+    const repos = [...new Set(btns.map(b => b.dataset.repo))];
+    const versions = [];
 
-    fetch("https://api.github.com/repos/Lauju1909/" + repo + "/releases/latest")
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (!data || !data.tag_name) {
-          statusEl.textContent = "Direktlink zur neuesten Version auf GitHub Releases.";
-          return;
-        }
-        const date = data.published_at ? new Date(data.published_at).toLocaleDateString("de-DE") : "";
-        statusEl.textContent = "Aktuellste Version: " + data.tag_name + (date ? " (veröffentlicht am " + date + ")" : "");
-        const assets = data.assets || [];
-        if (assets.length > 0) {
-          let best = assets[0];
-          for (const kw of preferred) {
-            const found = assets.find(a => a.name.includes(kw));
-            if (found) { best = found; break; }
-          }
-          mainBtn.href = best.browser_download_url;
-          mainBtn.textContent = "⬇ " + best.name + " (" + data.tag_name + ") herunterladen";
-
-          const others = assets.filter(a => a.name !== best.name && !a.name.endsWith(".sha256"));
-          if (others.length > 0) {
-            others.forEach(a => {
-              const link = document.createElement("a");
-              link.className = "btn";
-              link.href = a.browser_download_url;
-              link.textContent = "⬇ " + a.name;
-              extraEl.appendChild(link);
-            });
-          }
-        }
-      })
-      .catch(() => {
-        statusEl.textContent = "Direktlink zur neuesten Version auf GitHub Releases.";
-      });
+    Promise.all(repos.map(repo =>
+      fetch("https://api.github.com/repos/Lauju1909/" + repo + "/releases/latest")
+        .then(r => r.ok ? r.json() : null)
+        .then(rel => {
+          if (!rel || !rel.tag_name) return;
+          versions.push(repo + ": " + rel.tag_name);
+          const assets = rel.assets || [];
+          btns.filter(b => b.dataset.repo === repo).forEach(btn => {
+            const kws = JSON.parse(btn.dataset.keywords || "[]");
+            let best = null;
+            for (const kw of kws) {
+              best = assets.find(a => a.name.includes(kw));
+              if (best) break;
+            }
+            if (!best && assets.length > 0) best = assets[0];
+            if (best) {
+              btn.href = best.browser_download_url;
+              btn.textContent = btn.textContent.replace(/\(.*?\)/, "(" + rel.tag_name + ")");
+            }
+          });
+        })
+        .catch(() => {})
+    )).then(() => {
+      if (versions.length > 0) {
+        statusEl.textContent = "Aktuellste Versionen geladen: " + versions.join(" | ");
+      } else {
+        statusEl.textContent = "Direktlinks führen immer zur neuesten Version auf GitHub Releases.";
+      }
+    });
   })();
   </script>
 </body>
