@@ -191,7 +191,8 @@ class ModManager:
                                     with open(script_path, "r", encoding="utf-8") as sf:
                                         script_code = sf.read()
                                     # Exec in the context of game_data to allow modifications
-                                    exec_globals = {"game_data": game_data, "os": os, "mod_id": mod_id}
+                                    safe_builtins = {"len": len, "range": range, "min": min, "max": max, "sum": sum, "int": int, "float": float, "str": str, "bool": bool, "list": list, "dict": dict, "set": set, "tuple": tuple, "enumerate": enumerate, "zip": zip, "sorted": sorted, "abs": abs, "round": round, "print": print, "isinstance": isinstance}
+                                    exec_globals = {"__builtins__": safe_builtins, "game_data": game_data, "mod_id": mod_id}
                                     exec(script_code, exec_globals)
                                     print(f"[{mod_id}] Script erfolgreich ausgeführt: '{script_file}'")
                                 except Exception as e:
